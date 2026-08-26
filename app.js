@@ -879,10 +879,4 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 서버 시작
-const PORT = process.env.PORT || 8000;
-app.listen(PORT, () => {
-  console.log(`서버가 포트 ${PORT}에서 실행 중입니다.`);
-});
-
 module.exports = app;
