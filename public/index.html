@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Board - BRIX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Alert Container -->
+  <div id="alertContainer" style="position: fixed; bottom: 1rem; right: 1rem; z-index: 2000; max-width: 500px; width: 90%;"></div>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <span class="brand-icon">📋</span>
+        <h1 class="brand-title">Board</h1>
+      </div>
+      <nav class="navbar-nav">
+        <a href="#" class="nav-item active" data-page="list">목록</a>
+        <a href="#" class="nav-item" data-page="create">작성</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <!-- List Page -->
+    <div id="listPage" class="page-section active">
+      <div class="section-container">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+          <div class="hero-content">
+            <h2 class="hero-title">Community Board</h2>
+            <p class="hero-description">자신의 생각과 경험을 공유하세요</p>
+          </div>
+          <button id="createPostBtn" class="btn btn-accent">
+            <span>➕</span> 새 게시글 작성
+          </button>
+        </section>
+
+        <!-- Search & Filter Section -->
+        <section class="search-section">
+          <div class="search-wrapper">
+            <input
+              type="text"
+              class="search-input"
+              placeholder="게시글 검색..."
+            />
+            <span class="search-icon">🔍</span>
+          </div>
+        </section>
+
+        <!-- Posts Grid/List -->
+        <section class="posts-section">
+          <div id="postListContainer" class="posts-grid">
+            <!-- Posts will be loaded here -->
+          </div>
+        </section>
+
+        <!-- Pagination -->
+        <section class="pagination-section">
+          <div class="pagination-wrapper">
+            <!-- Pagination will be loaded here -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Detail Page -->
+    <div id="detailPage" class="page-section">
+      <div class="section-container">
+        <a href="#" class="breadcrumb-link" onclick="event.preventDefault(); PageManager.showPage('list'); loadPostsList(); PageManager.scrollToTop();">
+          ← 목록으로 돌아가기
+        </a>
+        <div id="postDetailContainer">
+          <!-- Post details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Create/Edit Page -->
+    <div id="createPage" class="page-section">
+      <div class="section-container">
+
+        <div class="form-section-header">
+          <h2 class="form-section-title">새 게시글 작성</h2>
+          <p class="form-section-desc">커뮤니티에 공유하고 싶은 이야기를 작성해주세요</p>
+        </div>
+
+        <form id="postForm" class="form-section">
+          <div class="form-field-group">
+            <label for="postTitle" class="form-field-label">제목 <span class="required">*</span></label>
+            <input
+              type="text"
+              id="postTitle"
+              class="form-field-input"
+              maxlength="200"
+              required
+              placeholder="게시글 제목"
+            />
+            <span class="form-field-hint">최대 200자</span>
+          </div>
+
+          <div class="form-field-group">
+            <label for="postAuthor" class="form-field-label">작성자 <span class="required">*</span></label>
+            <input
+              type="text"
+              id="postAuthor"
+              class="form-field-input"
+              maxlength="50"
+              required
+              placeholder="작성자명"
+            />
+            <span class="form-field-hint">최대 50자</span>
+          </div>
+
+          <div class="form-field-group">
+            <label for="postContent" class="form-field-label">내용 <span class="required">*</span></label>
+            <textarea
+              id="postContent"
+              class="form-field-textarea"
+              maxlength="5000"
+              required
+              placeholder="게시글 내용"
+            ></textarea>
+            <span class="form-field-hint">최대 5000자</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn btn-accent btn-large">게시하기</button>
+            <button type="button" id="cancelFormBtn" class="btn btn-ghost btn-large">취소</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">확인</h3>
+        <button type="button" class="modal-close-btn" onclick="UIUtils.closeModal('confirmModal');">
+          ✕
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="modal-message">정말 진행하시겠습니까?</p>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelBtn" class="btn btn-ghost">취소</button>
+        <button id="confirmBtn" class="btn btn-danger">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

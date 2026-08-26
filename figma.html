@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilkanth Medical - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 375px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 30px;
+            gap: 24px;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .medical-plus {
+            width: 48px;
+            height: 48px;
+            position: relative;
+        }
+
+        .medical-plus::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 32px;
+            background: linear-gradient(180deg, #5B9FFF 0%, #3B7FFF 100%);
+            top: 8px;
+            left: 22px;
+        }
+
+        .medical-plus::after {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 4px;
+            background: linear-gradient(90deg, #5B9FFF 0%, #3B7FFF 100%);
+            top: 22px;
+            left: 8px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #999999;
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cccccc;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666666;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-field::placeholder {
+            color: #999999;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #3B7FFF;
+            box-shadow: 0 0 0 3px rgba(59, 127, 255, 0.1);
+        }
+
+        .continue-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #5B9FFF 0%, #3B7FFF 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 127, 255, 0.3);
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 127, 255, 0.4);
+        }
+
+        .continue-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+                gap: 20px;
+            }
+
+            .title {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .input-field {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            .continue-btn {
+                padding: 14px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" data-node-id="108:163">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <div class="medical-plus"></div>
+            </div>
+        </div>
+
+        <h1 class="title">Nilkanth Medical</h1>
+
+        <p class="subtitle">Please Enter your Mobile Number<br>to Login/Sign Up</p>
+
+        <form class="form-group">
+            <input
+                type="tel"
+                class="input-field"
+                placeholder="+91 9265614292"
+                pattern="[0-9+\s]+"
+                required
+            >
+
+            <button type="submit" class="continue-btn">CONTINUE</button>
+        </form>
+    </div>
+</body>
+</html>
